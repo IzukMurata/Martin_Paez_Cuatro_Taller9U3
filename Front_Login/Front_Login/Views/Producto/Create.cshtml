@@ -1,0 +1,89 @@
+﻿@model Front_Login.Models.Producto
+@{
+    ViewData["Title"] = "Registrar Producto";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Registrar Nuevo Producto</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Mostrar errores -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="NombreProducto" class="form-label">Nombre del Producto</label>
+                                    <input asp-for="NombreProducto" class="form-control" />
+                                    <span asp-validation-for="NombreProducto" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="PrecioProducto" class="form-label">Precio</label>
+                                    <input asp-for="PrecioProducto" type="number" step="0.01" class="form-control" />
+                                    <span asp-validation-for="PrecioProducto" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DescripcionProducto" class="form-label">Descripción</label>
+                            <textarea asp-for="DescripcionProducto" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="DescripcionProducto" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="StockProducto" class="form-label">Stock</label>
+                                    <input asp-for="StockProducto" type="number" class="form-control" />
+                                    <span asp-validation-for="StockProducto" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Categoría</label>
+                                    <select asp-for="FkIdProduto.IdCategoria" class="form-control"
+                                            asp-items="@(new SelectList(ViewBag.Categorias, "IdCategoria", "NombreCategoria"))">
+                                        <option value="">Seleccione una categoría</option>
+                                    </select>
+                                    <span asp-validation-for="FkIdProduto.IdCategoria" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="EstadoProducto" class="form-label">Estado</label>
+                                    <input asp-for="EstadoProducto" class="form-control" placeholder="Ej: Activo, Inactivo, Pendiente, etc." />
+                                    <span asp-validation-for="EstadoProducto" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-success">Registrar Producto</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

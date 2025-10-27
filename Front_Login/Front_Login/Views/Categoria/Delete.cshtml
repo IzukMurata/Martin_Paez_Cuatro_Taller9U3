@@ -1,0 +1,44 @@
+﻿@model Front_Login.Models.Categoria
+@{
+    ViewData["Title"] = "Eliminar Categoría";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title">Confirmar Eliminación</h3>
+                </div>
+                <div class="card-body">
+                    <h4>¿Está seguro que desea eliminar esta categoría?</h4>
+                    <div class="alert alert-warning">
+                        <strong>Advertencia:</strong> Si esta categoría tiene productos asociados, no podrá ser eliminada.
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">ID:</dt>
+                        <dd class="col-sm-8">@Model.IdCategoria</dd>
+
+                        <dt class="col-sm-4">Nombre:</dt>
+                        <dd class="col-sm-8">@Model.NombreCategoria</dd>
+
+                        <dt class="col-sm-4">Estado:</dt>
+                        <dd class="col-sm-8">@Model.EstadoCategoria</dd>
+
+                        <dt class="col-sm-4">Productos Asociados:</dt>
+                        <dd class="col-sm-8">@(Model.ListaProductos?.Count ?? 0)</dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="IdCategoria" />
+                        <div class="form-group mt-4">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
